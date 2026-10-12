@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/maps">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Create Point</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+
+  <!-- MAP -->
+  <div
+    id="create-map"
+    class="create-map">
+  </div>
+
+
+
+  <!-- FORM -->
+  <div class="form-container">
+
+    <!-- NAME -->
+    <ion-item lines="none">
+
+      <ion-label position="stacked">
+        Name
+      </ion-label>
+
+      <ion-input
+        [(ngModel)]="name"
+        placeholder="Masukkan nama titik">
+      </ion-input>
+
+    </ion-item>
+
+
+    <!-- COORDINATES -->
+    <ion-item lines="none">
+
+      <ion-label position="stacked">
+        Coordinates
+      </ion-label>
+
+      <ion-input
+        [(ngModel)]="coordinates"
+        readonly>
+      </ion-input>
+
+    </ion-item>
+
+
+    <!-- DESCRIPTION -->
+    <ion-item lines="none">
+
+      <ion-label position="stacked">
+        Description
+      </ion-label>
+
+      <ion-textarea
+        [(ngModel)]="description"
+        placeholder="Masukkan deskripsi titik"
+        rows="3">
+      </ion-textarea>
+
+    </ion-item>
+
+
+    <!-- SAVE -->
+    <ion-button
+      expand="block"
+      class="save-button"
+      (click)="save()">
+
+      SAVE
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

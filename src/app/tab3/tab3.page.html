@@ -1,0 +1,108 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Tambah Mata Kuliah</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Form Mata Kuliah</ion-card-title>
+      <ion-card-subtitle>
+        Masukkan informasi mata kuliah
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-list>
+
+        <!-- Nama Mata Kuliah -->
+        <ion-item>
+          <ion-input
+            label="Mata Kuliah"
+            labelPlacement="floating"
+            placeholder="Contoh: Pemrograman Web"
+            type="text">
+          </ion-input>
+        </ion-item>
+
+        <!-- Dosen -->
+        <ion-item>
+          <ion-input
+            label="Dosen"
+            labelPlacement="floating"
+            placeholder="Contoh: Dr. Budi Santoso, S.Si., M.Kom."
+            type="text">
+          </ion-input>
+        </ion-item>
+
+        <!-- Hari -->
+        <ion-item>
+          <ion-select
+            label="Hari"
+            labelPlacement="floating"
+            placeholder="Pilih hari">
+
+            <ion-select-option value="senin">
+              Senin
+            </ion-select-option>
+
+            <ion-select-option value="selasa">
+              Selasa
+            </ion-select-option>
+
+            <ion-select-option value="rabu">
+              Rabu
+            </ion-select-option>
+
+            <ion-select-option value="kamis">
+              Kamis
+            </ion-select-option>
+
+            <ion-select-option value="jumat">
+              Jumat
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <!-- Jam Mulai -->
+        <ion-item>
+          <ion-input
+            label="Jam Mulai"
+            labelPlacement="floating"
+            type="time">
+          </ion-input>
+        </ion-item>
+
+        <!-- Jam Selesai -->
+        <ion-item>
+          <ion-input
+            label="Jam Selesai"
+            labelPlacement="floating"
+            type="time">
+          </ion-input>
+        </ion-item>
+
+      </ion-list>
+
+      <!-- Tombol Tambah -->
+      <ion-button
+        expand="block"
+        class="btn-tambah ion-margin-top">
+
+        <ion-icon
+          name="add-circle-outline"
+          slot="start">
+        </ion-icon>
+
+        Tambah Mata Kuliah
+
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

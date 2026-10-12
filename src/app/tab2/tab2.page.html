@@ -1,0 +1,102 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Jadwal Kuliah</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-accordion-group>
+
+    <!-- SENIN -->
+    <ion-accordion
+      value="senin"
+      toggleIcon="caret-down-circle"
+      toggleIconSlot="start">
+
+      <ion-item slot="header" color="light">
+        <ion-label>Senin</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>09:00 - 11:00</strong> — Pendidikan Agama</p>
+        <p><strong>11:15 - 12:55</strong> — Pancasila</p>
+        <p><strong>13:00 - 14:40</strong> — Kewarganegaraan</p>
+      </div>
+
+    </ion-accordion>
+
+
+    <!-- SELASA -->
+    <ion-accordion
+      value="selasa"
+      toggleIcon="caret-down-circle"
+      toggleIconSlot="start">
+
+      <ion-item slot="header" color="light">
+        <ion-label>Selasa</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>11:00 - 13:00</strong> — Prak PGPBL</p>
+      </div>
+
+    </ion-accordion>
+
+
+    <!-- RABU -->
+    <ion-accordion
+      value="rabu"
+      toggleIcon="caret-down-circle"
+      toggleIconSlot="start">
+
+      <ion-item slot="header" color="light">
+        <ion-label>Rabu</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>11:10 - 12:50</strong> — IKK</p>
+        <p><strong>13:00 - 15:00</strong> — Prak SDGL</p>
+      </div>
+
+    </ion-accordion>
+
+
+    <!-- KAMIS -->
+    <ion-accordion
+      value="kamis"
+      toggleIcon="caret-down-circle"
+      toggleIconSlot="start">
+
+      <ion-item slot="header" color="light">
+        <ion-label>Kamis</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>11:10 - 12:50</strong> — Metopen</p>
+        <p><strong>13:00 - 15:00</strong> — Prak PKK</p>
+      </div>
+
+    </ion-accordion>
+
+
+    <!-- JUMAT -->
+    <ion-accordion
+      value="jumat"
+      toggleIcon="caret-down-circle"
+      toggleIconSlot="start">
+
+      <ion-item slot="header" color="light">
+        <ion-label>Jumat</ion-label>
+      </ion-item>
+
+      <div class="ion-padding" slot="content">
+        <p><strong>07:15 - 08:55</strong> — B Indonesia</p>
+        <p><strong>13:00 - 15:00</strong> — Prak SDA</p>
+      </div>
+
+    </ion-accordion>
+
+  </ion-accordion-group>
+
+</ion-content>

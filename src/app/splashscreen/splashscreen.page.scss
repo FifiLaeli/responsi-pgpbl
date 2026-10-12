@@ -1,0 +1,13 @@
+.splash-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-section img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}

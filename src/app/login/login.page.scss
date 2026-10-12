@@ -1,0 +1,18 @@
+.card-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+
+  ion-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+  }
+}
+
+.input-item {
+  --background: var(--ion-color-light);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
