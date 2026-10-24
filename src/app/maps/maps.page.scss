@@ -1,115 +1,68 @@
+.map-container ion-router-outlet {
+  display: none;
+}
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
 .custom-marker {
   background: transparent !important;
   border: none !important;
 }
 
-/* Container marker */
 .location-marker {
   position: relative;
   width: 60px;
   height: 75px;
 }
 
-/* Bentuk pin lokasi */
 .pin-shape {
   position: absolute;
   width: 46px;
   height: 46px;
-
   top: 2px;
   left: 7px;
-
   border-radius: 50% 50% 50% 0;
-
   transform: rotate(-45deg);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: 3px solid white;
-
   box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
 }
 
-/* Lubang di tengah pin */
 .pin-hole {
   width: 17px;
   height: 17px;
-
   background: white;
-
   border-radius: 50%;
-
   transform: rotate(45deg);
 }
 
-/* Bayangan di bawah pin */
 .pin-shadow {
   position: absolute;
-
   width: 42px;
   height: 13px;
-
   left: 9px;
   bottom: 3px;
-
   border-radius: 50%;
-
   background: rgba(0, 0, 0, 0.25);
-
   filter: blur(2px);
 }
 
-
-/* =========================
-   TITIK BARU
-   ========================= */
-
-.new-marker .pin-shape {
-  background: #2196f3;
-}
-
+.new-marker .pin-shape { background: #2196f3; }
 .new-marker .pin-shadow {
   background: rgba(33, 150, 243, 0.35);
-
   animation: shadowPulse 1.5s infinite;
 }
 
+.old-marker { transform: scale(0.85); }
+.old-marker .pin-shape { background: #607d8b; }
+.old-marker .pin-shadow { background: rgba(0, 0, 0, 0.25); }
 
-/* =========================
-   TITIK LAMA
-   ========================= */
-
-.old-marker {
-  transform: scale(0.85);
-}
-
-.old-marker .pin-shape {
-  background: #607d8b;
-}
-
-.old-marker .pin-shadow {
-  background: rgba(0, 0, 0, 0.25);
-}
-
-
-/* Efek titik baru */
 @keyframes shadowPulse {
-
-  0% {
-    transform: scale(0.8);
-    opacity: 0.8;
-  }
-
-  50% {
-    transform: scale(1.15);
-    opacity: 0.4;
-  }
-
-  100% {
-    transform: scale(0.8);
-    opacity: 0.8;
-  }
-
+  0% { transform: scale(0.8); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(0.8); opacity: 0.8; }
 }

@@ -7,7 +7,7 @@ import { database } from './firebase';
 })
 export class DataService {
 
-   // Menyimpan titik baru
+  // Menyimpan titik baru
   savePoint(point: {
     name: string,
     coordinates: string,
@@ -21,12 +21,7 @@ export class DataService {
   // Mengubah titik
   updatePoint(
     key: string,
-    point: {
-      name: string,
-      coordinates: string,
-      description: string,
-      createdAt: number
-    }
+    point: { name: string, coordinates: string, description?: string }
   ) {
     const pointRef = ref(database, `points/${key}`);
     return update(pointRef, point);
@@ -42,4 +37,8 @@ export class DataService {
     return get(pointsRef);
   }
 
+  getPoint(key: string) {
+    const pointRef = ref(database, `points/${key}`);
+    return get(pointRef).then(snapshot => snapshot.val());
+  }
 }
