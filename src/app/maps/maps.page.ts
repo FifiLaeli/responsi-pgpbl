@@ -1,109 +1,283 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+﻿
+import { Component, ChangeDetectorRef, ElementRef, ViewChild, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import * as L from 'leaflet';
-import { DataService } from '../data.service';
+import { KunjunganService, Kunjungan, hariIni, latlng, WARNA } from '../kunjungan.service';
 
 @Component({
   selector: 'app-maps',
-  templateUrl: './maps.page.html',
-  styleUrls: ['./maps.page.scss'],
-  standalone: false,
+  templateUrl: 'maps.page.html',
+  styleUrls: ['maps.page.scss'],
+  standalone: false
 })
 export class MapsPage {
-  @ViewChild('mapContainer', { static: true }) mapContainer!: ElementRef<HTMLDivElement>;
-  map!: L.Map;
-  markerLayer = L.layerGroup();
+  @ViewChild('peta') peta!: ElementRef<HTMLDivElement>;
 
-  constructor(private dataService: DataService, private router: Router) {}
+  svc = inject(KunjunganService);
+  private cdr = inject(ChangeDetectorRef);
+  private router = inject(Router);
+
+  private map?: L.Map;
+  private layer = L.layerGroup();
+  private saya?: L.CircleMarker;
+  private versi = 0;
+  private fokusKunjungan = false;
+
+  private data: Kunjungan[] = [];
+
+  dipilih?: Kunjungan;
+  tanggal = hariIni();
+  filter = 'Semua';
+  total = '';
 
   ionViewDidEnter() {
     if (!this.map) {
-      this.map = L.map(this.mapContainer.nativeElement).setView([-7.7956, 110.3695], 13);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(this.map);
-      this.markerLayer.addTo(this.map);
+      const map = this.map = L.map(this.peta.nativeElement)
+        .setView([-6.9147, 107.6098], 11);
+
+      const jalan = L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { attribution: '© OpenStreetMap' }
+      ).addTo(map);
+
+      const satelit = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: '© Esri' }
+      );
+
+      const kontrol = L.control.layers({
+        Jalan: jalan,
+        Satelit: satelit
+      }).addTo(map);
+
+      this.layer.addTo(map);
+
+      // Menambahkan batas wilayah GeoJSON
+      this.tambahWilayah(map, kontrol);
+
+      map.on('click', (e: L.LeafletMouseEvent) => {
+        const c = `${e.latlng.lat.toFixed(6)},${e.latlng.lng.toFixed(6)}`;
+
+        if (this.svc.pick) {
+          this.svc.pick = false;
+          this.svc.picked = c;
+          this.router.navigateByUrl('/tabs/tab3');
+        }
+        else if (this.dipilih) {
+          this.dipilih = undefined;
+          this.cdr.detectChanges();
+        }
+        else if (confirm('Tambah kunjungan di titik ini?')) {
+          this.svc.baru = c;
+          this.router.navigateByUrl('/tabs/tab3');
+        }
+      });
+
+      this.svc.watch(d => {
+        this.data = d;
+        this.gambar();
+      });
     }
-    setTimeout(() => this.map.invalidateSize(), 100);
-    this.loadPoints();
+
+    this.map.invalidateSize();
+
+    const k = this.data.find(d => d.key === this.svc.focusKey);
+
+    if (k) {
+      this.fokusKunjungan = true;
+      this.svc.focusKey = '';
+      this.tanggal = k.tanggal;
+      this.filter = 'Semua';
+      this.dipilih = k;
+      this.gambar();
+
+      const p = latlng(k.coordinates);
+
+      if (p) this.map.setView(p, 15);
+    }
   }
 
-  goToCreate() {
-    this.router.navigate(['/createpoint']);
-  }
-
-  async loadPoints() {
-    try {
-      const snapshot = await this.dataService.getPoints();
-      this.markerLayer.clearLayers();
-
-      if (!snapshot.exists()) {
-        console.log('Belum ada titik di Firebase.');
-        return;
+ private tambahWilayah(map: L.Map, kontrol: L.Control.Layers) {
+  fetch('assets/data/bandung.geojson')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('File GeoJSON tidak ditemukan');
       }
 
-      const points = snapshot.val();
+      return response.json();
+    })
+    .then(data => {
+      const wilayah = L.geoJSON(data, {
 
-      const newIcon = L.icon({
-        iconUrl: 'assets/location.png',
-        iconSize: [60, 75],
-        iconAnchor: [30, 75],
-        popupAnchor: [0, -65]
-      });
+        // Tampilan batas administrasi
+        style: {
+          color: '#a4161a',
+          weight: 2,
+          opacity: 1,
+          fillColor: '#e8a5a8',
+          fillOpacity: 0.08
+        },
 
-      const oldIcon = L.icon({
-        iconUrl: 'assets/logo.png',
-        iconSize: [45, 56],
-        iconAnchor: [22, 56],
-        popupAnchor: [0, -50]
-      });
+        // Interaksi ketika polygon diklik
+        onEachFeature: (feature, layer) => {
+          const namaDesa = feature.properties?.NAMOBJ || 'Nama desa tidak tersedia';
 
-      Object.keys(points).forEach(key => {
-        const point = points[key];
-        const coords = point.coordinates.split(',').map((v: string) => parseFloat(v.trim()));
-        const latitude = coords[0];
-        const longitude = coords[1];
+          layer.bindPopup(`
+            <div style="text-align:center; min-width:120px;">
+              <b style="font-size:14px;">${namaDesa}</b>
+              <br>
+              <small>Batas Administrasi Desa</small>
+            </div>
+          `);
 
-        if (isNaN(latitude) || isNaN(longitude)) {
-          console.warn('Koordinat tidak valid:', point.coordinates);
-          return;
+          layer.on('click', () => {
+            console.log('Desa dipilih:', namaDesa);
+          });
         }
-
-        // Titik dianggap BARU jika dibuat dalam 5 menit terakhir
-        const isNew = point.createdAt && (Date.now() - point.createdAt < 5 * 60 * 1000);
-
-        const marker = L.marker([latitude, longitude], {
-          icon: isNew ? newIcon : oldIcon
-        }).addTo(this.markerLayer);
-
-        marker.bindPopup(this.buildPopup(key, point));
       });
-    } catch (error) {
-      console.error('Gagal mengambil data titik:', error);
+
+      // Menambahkan layer batas administrasi
+      kontrol.addOverlay(wilayah, 'Batas Administrasi');
+
+      // Fokus peta mengikuti batas GeoJSON
+      if (!this.fokusKunjungan && !this.svc.focusKey) {
+        const bounds = wilayah.getBounds();
+
+        if (bounds.isValid()) {
+          map.fitBounds(bounds, {
+            padding: [20, 20],
+            maxZoom: 13
+          });
+        }
+      }
+    })
+    .catch(error => {
+      console.error('Gagal memuat GeoJSON:', error);
+    });
+}
+  gambar() {
+    this.layer.clearLayers();
+
+    const versi = ++this.versi;
+    const jalur: L.LatLng[] = [];
+
+    this.data
+      .filter(k => !this.tanggal || k.tanggal === this.tanggal)
+      .forEach(k => {
+        const p = latlng(k.coordinates);
+        if (!p) return;
+
+        jalur.push(L.latLng(p));
+
+        if (this.filter !== 'Semua' && k.status !== this.filter) return;
+
+        const icon = L.divIcon({
+          className: '',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          html: `<div style="width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:${WARNA[k.status]};border:3px solid ${k.prioritas === 'Urgent' ? '#000' : '#fff'};color:#fff;font-weight:700;text-align:center;line-height:24px">${jalur.length}</div>`
+        });
+
+        const m = L.marker(p, {
+          icon,
+          draggable: true
+        }).addTo(this.layer);
+
+        m.on('click', () => {
+          this.dipilih = k;
+          this.cdr.detectChanges();
+        });
+
+        m.on('dragend', () => {
+          const l = m.getLatLng();
+
+          if (confirm(`Pindahkan ${k.name}?`)) {
+            this.svc.update(k.key!, {
+              coordinates: `${l.lat.toFixed(6)},${l.lng.toFixed(6)}`
+            });
+          }
+          else {
+            m.setLatLng(p);
+          }
+        });
+      });
+
+    this.total = '';
+
+    if (this.tanggal && jalur.length > 1) {
+      this.rute(jalur, versi);
     }
+
+    this.dipilih = this.data.find(
+      k => k.key === this.dipilih?.key
+    );
+
+    this.cdr.detectChanges();
   }
 
-  // Popup: nama + Edit | Delete
-  buildPopup(key: string, point: any): HTMLElement {
-    const div = document.createElement('div');
-    div.innerHTML = `${point.name}<br><a href="#" class="edit-link">Edit</a> | <a href="#" class="delete-link">Delete</a>`;
+  private async rute(jalur: L.LatLng[], versi: number) {
+    let garis = jalur;
+    let info = '';
 
-    div.querySelector('.edit-link')!.addEventListener('click', (e) => {
-      e.preventDefault();
-      this.router.navigate(['/editpoint', key]);
-    });
+    try {
+      const url = 'https://router.project-osrm.org/route/v1/driving/' +
+        jalur.map(p => `${p.lng},${p.lat}`).join(';');
 
-    div.querySelector('.delete-link')!.addEventListener('click', (e) => {
-      e.preventDefault();
-      this.deletePoint(key);
-    });
+      const r = (await (await fetch(
+        url + '?overview=full&geometries=geojson'
+      )).json()).routes[0];
 
-    return div;
+      garis = r.geometry.coordinates.map(
+        (c: number[]) => L.latLng(c[1], c[0])
+      );
+
+      info = `${(r.distance / 1000).toFixed(1)} km, ${Math.round(r.duration / 60)} menit`;
+    }
+    catch {
+      const m = jalur.slice(1).reduce(
+        (t, p, i) => t + jalur[i].distanceTo(p),
+        0
+      );
+
+      info = `${(m / 1000).toFixed(1)} km (garis lurus)`;
+    }
+
+    if (versi !== this.versi) return;
+
+    L.polyline(garis, {
+      color: '#d70000',
+      weight: 4
+    }).addTo(this.layer);
+
+    this.total = info;
+    this.cdr.detectChanges();
   }
 
-  async deletePoint(key: string) {
-    await this.dataService.deletePoint(key);
-    this.map.closePopup();
-    this.loadPoints();
+  navigasi() {
+    window.open(
+      'https://www.google.com/maps/dir/?api=1&destination=' +
+      latlng(this.dipilih!.coordinates),
+      '_blank'
+    );
+  }
+
+  edit() {
+    this.svc.editData = this.dipilih;
+    this.router.navigateByUrl('/tabs/tab3');
+  }
+
+  locate() {
+    this.map?.once('locationfound', (e: L.LocationEvent) => {
+      this.saya?.remove();
+
+      this.saya = L.circleMarker(e.latlng, {
+        radius: 9,
+        color: '#7c3aed'
+      }).addTo(this.map!);
+
+    }).locate({
+      setView: true,
+      maxZoom: 15
+    });
   }
 }

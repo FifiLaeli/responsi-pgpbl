@@ -1,14 +1,27 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>maps</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="goToCreate()">
-        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <div #mapContainer class="map-container"></div>
+<ion-header><ion-toolbar>
+  <ion-title>{{ svc.pick ? 'Pilih lokasi' : 'Peta Rute' }}</ion-title>
+  <ion-buttons slot="end">
+    <ion-button (click)="tanggal = ''; gambar()" aria-label="Semua tanggal"><ion-icon slot="icon-only" name="calendar-clear"></ion-icon></ion-button>
+    <ion-button (click)="locate()" aria-label="Lokasi saya"><ion-icon slot="icon-only" name="locate"></ion-icon></ion-button>
+  </ion-buttons>
+</ion-toolbar></ion-header>
+<ion-content [scrollY]="false">
+  <div style="display:flex;flex-direction:column;height:100%">
+    <ion-item><ion-input type="date" label="Rute tanggal" [(ngModel)]="tanggal" (ionChange)="gambar()"></ion-input></ion-item>
+    <div class="info-rute" *ngIf="total">{{ total }}</div>
+    <ion-segment [(ngModel)]="filter" (ionChange)="gambar()">
+      <ion-segment-button *ngFor="let f of ['Semua','Menunggu','Selesai','Kendala']" [value]="f">{{ f }}</ion-segment-button>
+    </ion-segment>
+    <div #peta style="flex:1"></div>
+  </div>
+  <ion-card *ngIf="dipilih" style="position:absolute;bottom:8px;left:0;right:0;z-index:1000">
+    <ion-card-header><ion-card-title>{{ dipilih.name }}</ion-card-title>
+      <ion-card-subtitle>{{ dipilih.jam }} | {{ dipilih.status }} {{ dipilih.alasan }}<br>{{ dipilih.alamat }}</ion-card-subtitle></ion-card-header>
+    <ion-button size="small" (click)="svc.pilihStatus(dipilih)">Ubah status</ion-button>
+    <ion-button size="small" (click)="navigasi()">Google Maps</ion-button>
+    <ion-button size="small" fill="outline" (click)="edit()">Edit</ion-button>
+    <ion-button size="small" fill="outline" (click)="svc.remove(dipilih.key!)">Delete</ion-button>
+    <ion-button size="small" fill="outline" (click)="svc.foto(dipilih)">Foto bukti</ion-button>
+    <img *ngIf="dipilih.foto" [src]="dipilih.foto" alt="Bukti pengantaran" style="display:block;max-height:140px;margin:6px auto">
+  </ion-card>
 </ion-content>

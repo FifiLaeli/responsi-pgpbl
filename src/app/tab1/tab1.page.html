@@ -1,62 +1,23 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>Profil</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true" class="profile-content">
-
-  <ion-card class="profile-card">
-
-   <!-- Avatar -->
-<div class="avatar-container">
-  <ion-avatar class="profile-avatar">
-    <img src="assets/avatar.jpg" alt="Foto Profil">
-  </ion-avatar>
-</div>
-
-    <!-- Identitas -->
-    <ion-card-header class="profile-header">
-      <ion-card-title>Fifi Laeli</ion-card-title>
-      <ion-card-subtitle>
-        24/535194/SV/24170
-      </ion-card-subtitle>
-    </ion-card-header>
-
-    <ion-card-content>
-
-      <!-- Departemen -->
-      <div class="info-section">
-        <ion-icon name="school-outline"></ion-icon>
-
-        <div>
-          <p class="label">Departemen</p>
-          <h2>Teknologi Kebumian</h2>
-        </div>
-      </div>
-
-      <!-- Program Studi -->
-      <div class="info-section">
-        <ion-icon name="map-outline"></ion-icon>
-
-        <div>
-          <p class="label">Program Studi</p>
-          <h2>Sistem Informasi Geografis</h2>
-        </div>
-      </div>
-
-      <!-- Universitas -->
-      <div class="info-section">
-        <ion-icon name="business-outline"></ion-icon>
-
-        <div>
-          <p class="label">Universitas</p>
-          <h2>Universitas Gadjah Mada</h2>
-        </div>
-      </div>
-
-    </ion-card-content>
-
+<ion-header><ion-toolbar><ion-title>Profil Petugas</ion-title></ion-toolbar></ion-header>
+<ion-content>
+  <ion-card><ion-item lines="none">
+    <ion-avatar slot="start"><img src="assets/avatar.jpg" alt="Foto petugas"></ion-avatar>
+    <ion-label><h2>Fifi Laeli</h2><p>24/535194/SV/24170</p><p>{{ svc.sinkron }}</p></ion-label>
+  </ion-item></ion-card>
+  <ion-card>
+    <ion-item><ion-input label="Wilayah" [(ngModel)]="profil.wilayah" [readonly]="!edit"></ion-input></ion-item>
+    <ion-item><ion-input label="Kendaraan" [(ngModel)]="profil.kendaraan" [readonly]="!edit"></ion-input></ion-item>
+    <ion-item><ion-input label="Sisa paket/muatan" [(ngModel)]="profil.muatan" [readonly]="!edit"></ion-input></ion-item>
+    <ion-item><ion-input label="Jadwal servis" type="date" [(ngModel)]="profil.servis" [readonly]="!edit"></ion-input></ion-item>
+    <ion-button expand="block" (click)="edit ? simpanProfil() : edit = true">{{ edit ? 'Simpan profil' : 'Edit profil' }}</ion-button>
   </ion-card>
-
+  <ion-card><ion-card-header><ion-card-title>{{ jumlah('Selesai') }} / {{ hari.length }} selesai</ion-card-title></ion-card-header>
+    <ion-card-content>
+      <p>Menunggu: {{ jumlah('Menunggu') }} | Kendala: {{ jumlah('Kendala') }}</p>
+      <p>Durasi aktif: {{ durasi }}</p>
+      <ion-button *ngIf="!online" (click)="mulai()">Mulai shift</ion-button>
+      <ion-button *ngIf="online" color="warning" (click)="tutup()">Tutup shift</ion-button>
+      <ion-button fill="clear" (click)="reset()">Reset</ion-button>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

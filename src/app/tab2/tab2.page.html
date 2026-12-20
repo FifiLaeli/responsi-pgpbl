@@ -1,102 +1,36 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>Jadwal Kuliah</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-
-  <ion-accordion-group>
-
-    <!-- SENIN -->
-    <ion-accordion
-      value="senin"
-      toggleIcon="caret-down-circle"
-      toggleIconSlot="start">
-
-      <ion-item slot="header" color="light">
-        <ion-label>Senin</ion-label>
+<ion-header><ion-toolbar><ion-title>Daftar Kunjungan</ion-title>
+  <ion-buttons slot="end"><ion-button (click)="salin()">Salin</ion-button><ion-button (click)="csv()">CSV</ion-button></ion-buttons>
+</ion-toolbar></ion-header>
+<ion-content>
+  <ion-item><ion-input type="date" label="Tanggal" [(ngModel)]="tanggal"></ion-input>
+    <ion-button slot="end" (click)="today()">Today</ion-button></ion-item>
+  <ion-searchbar [(ngModel)]="cari" placeholder="Cari klien atau alamat"></ion-searchbar>
+  <ion-segment [(ngModel)]="filter">
+    <ion-segment-button *ngFor="let f of ['Semua','Menunggu','Selesai','Kendala']" [value]="f">{{ f }}</ion-segment-button>
+  </ion-segment>
+  <p class="ion-text-center">{{ svc.sinkron }}</p>
+  <p class="ion-text-center" *ngIf="!list.length">Tidak ada kunjungan pada tanggal ini.</p>
+  <ion-button expand="block" class="ion-margin-horizontal" (click)="svc.urutkan(list)">Urutkan rute otomatis</ion-button>
+  <ion-reorder-group [disabled]="filter !== 'Semua' || !!cari" (ionItemReorder)="reorder($event)">
+    <ion-item-sliding *ngFor="let k of list">
+      <ion-item [style.borderLeft]="'6px solid ' + warna[k.status]">
+        <ion-label class="ion-text-wrap">
+          <h2>{{ k.jam }} {{ k.name }} <ion-badge color="warning" *ngIf="k.prioritas === 'Urgent'">Urgent</ion-badge></h2>
+          <p>{{ k.alamat }}</p><p>{{ k.status }} {{ k.selesaiAt | date:'HH:mm' }} {{ k.alasan }}</p>
+          <ion-button size="small" color="success" (click)="svc.ubahStatus(k, 'Selesai')">Selesai</ion-button>
+          <ion-button size="small" color="warning" (click)="svc.ubahStatus(k, 'Kendala')">Kendala</ion-button>
+          <ion-button size="small" fill="clear" *ngIf="k.kontak" [href]="'tel:' + k.kontak"><ion-icon name="call"></ion-icon></ion-button>
+          <ion-button size="small" fill="clear" *ngIf="k.kontak" [href]="wa(k)" target="_blank"><ion-icon name="logo-whatsapp"></ion-icon></ion-button>
+          <ion-button size="small" fill="clear" (click)="peta(k)"><ion-icon name="navigate"></ion-icon></ion-button>
+          <ion-button size="small" fill="clear" (click)="svc.foto(k)"><ion-icon name="camera"></ion-icon></ion-button>
+<img *ngIf="k.foto" [src]="k.foto" alt="Bukti pengantaran" style="display:block;max-width:160px;border-radius:6px">
+        </ion-label>
+        <ion-reorder slot="end"></ion-reorder>
       </ion-item>
-
-      <div class="ion-padding" slot="content">
-        <p><strong>09:00 - 11:00</strong> — Pendidikan Agama</p>
-        <p><strong>11:15 - 12:55</strong> — Pancasila</p>
-        <p><strong>13:00 - 14:40</strong> — Kewarganegaraan</p>
-      </div>
-
-    </ion-accordion>
-
-
-    <!-- SELASA -->
-    <ion-accordion
-      value="selasa"
-      toggleIcon="caret-down-circle"
-      toggleIconSlot="start">
-
-      <ion-item slot="header" color="light">
-        <ion-label>Selasa</ion-label>
-      </ion-item>
-
-      <div class="ion-padding" slot="content">
-        <p><strong>11:00 - 13:00</strong> — Prak PGPBL</p>
-      </div>
-
-    </ion-accordion>
-
-
-    <!-- RABU -->
-    <ion-accordion
-      value="rabu"
-      toggleIcon="caret-down-circle"
-      toggleIconSlot="start">
-
-      <ion-item slot="header" color="light">
-        <ion-label>Rabu</ion-label>
-      </ion-item>
-
-      <div class="ion-padding" slot="content">
-        <p><strong>11:10 - 12:50</strong> — IKK</p>
-        <p><strong>13:00 - 15:00</strong> — Prak SDGL</p>
-      </div>
-
-    </ion-accordion>
-
-
-    <!-- KAMIS -->
-    <ion-accordion
-      value="kamis"
-      toggleIcon="caret-down-circle"
-      toggleIconSlot="start">
-
-      <ion-item slot="header" color="light">
-        <ion-label>Kamis</ion-label>
-      </ion-item>
-
-      <div class="ion-padding" slot="content">
-        <p><strong>11:10 - 12:50</strong> — Metopen</p>
-        <p><strong>13:00 - 15:00</strong> — Prak PKK</p>
-      </div>
-
-    </ion-accordion>
-
-
-    <!-- JUMAT -->
-    <ion-accordion
-      value="jumat"
-      toggleIcon="caret-down-circle"
-      toggleIconSlot="start">
-
-      <ion-item slot="header" color="light">
-        <ion-label>Jumat</ion-label>
-      </ion-item>
-
-      <div class="ion-padding" slot="content">
-        <p><strong>07:15 - 08:55</strong> — B Indonesia</p>
-        <p><strong>13:00 - 15:00</strong> — Prak SDA</p>
-      </div>
-
-    </ion-accordion>
-
-  </ion-accordion-group>
-
+      <ion-item-options side="end">
+        <ion-item-option (click)="jadwalUlang(k)">Reschedule</ion-item-option>
+        <ion-item-option color="danger" (click)="svc.remove(k.key!)">Hapus</ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-reorder-group>
 </ion-content>

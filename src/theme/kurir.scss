@@ -1,0 +1,44 @@
+﻿:root {
+  --utama: #a4161a; --sedang: #d6454a; --muda: #fbe9e9; --latar: #f6f3f3; --garis: #e6cfcf;
+  --ion-color-primary: #a4161a; --ion-color-primary-rgb: 164,22,26; --ion-color-primary-contrast: #fff;
+  --ion-color-primary-shade: #901419; --ion-color-primary-tint: #ae2e32;
+  --ion-text-color: #2b1a1a; --ion-item-background: #fff; --ion-font-family: 'Overpass', sans-serif;
+}
+/* Semua tombol berwarna diseragamkan */
+.ion-color-success, .ion-color-warning, .ion-color-danger {
+  --ion-color-base: #a4161a; --ion-color-base-rgb: 164,22,26; --ion-color-contrast: #fff; --ion-color-contrast-rgb: 255,255,255;
+  --ion-color-shade: #901419; --ion-color-tint: #ae2e32;
+}
+ion-content { --background: var(--latar); }
+ion-header { box-shadow: none; }
+ion-header ion-toolbar { --background: var(--utama); --color: #fff; --min-height: 68px; --border-width: 0; }
+ion-header ion-title { font: 800 1.9rem 'Saira Condensed', sans-serif; }
+ion-header ion-button { --color: #fff; }
+ion-card { max-width: 680px; width: calc(100% - 28px); margin: 16px auto; background: #fff; border: 1px solid var(--garis); border-radius: 8px; box-shadow: none; }
+ion-card-title, ion-item h2 { font-family: 'Saira Condensed', sans-serif; font-weight: 800; color: var(--utama); }
+ion-card-title { font-size: 1.7rem; }
+ion-item h2 { font-size: 1.35rem !important; }
+ion-item { --border-color: var(--garis); }
+ion-button { --border-radius: 6px; --box-shadow: none; text-transform: none; letter-spacing: 0; font-weight: 800; }
+ion-card > ion-button { margin: 8px; }
+ion-badge { --background: var(--muda); --color: var(--utama); }
+ion-chip { --background: var(--muda); --color: var(--utama); border-radius: 6px; margin-left: 10px; }
+ion-searchbar { max-width: 708px; margin: 0 auto; --border-radius: 6px; --box-shadow: none; --background: #fff; }
+ion-segment { max-width: 680px; margin: 8px auto; background: var(--muda); border-radius: 8px; }
+ion-segment-button { --color: var(--utama); --color-checked: #fff; --indicator-color: var(--utama); --indicator-height: 100%; --border-radius: 6px; text-transform: none; font-weight: 800; min-height: 38px; }
+app-tab1 ion-card:first-of-type { background: var(--muda); }
+app-tab1 ion-card:first-of-type ion-item { --background: var(--muda); padding: 14px 0; }
+app-tab1 ion-card:first-of-type h2 { font-size: 2.1rem !important; }
+app-tab1 ion-avatar { width: 88px; height: 88px; }
+app-tab2 ion-item-sliding { max-width: 680px; width: calc(100% - 28px); margin: 12px auto; border: 1px solid var(--garis); border-radius: 8px; }
+app-maps ion-card { left: 0; right: 0; margin: 0 auto 6px; }
+ion-tab-bar { --background: #fff; --border: 1px solid var(--garis); height: 64px; }
+ion-tab-bar ion-tab-button { --color: #9a8484; --color-selected: var(--utama); font-weight: 800; }
+ion-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.info-rute { padding: 6px 16px; background: #fbe9e9; color: #a4161a; font-weight: 700; font-size: .85rem; }
+@media (max-width: 480px) {
+  ion-header ion-title { font-size: 1.45rem; }
+  ion-segment-button { font-size: .72rem; --padding-start: 2px; --padding-end: 2px; min-width: 0; }
+  app-maps ion-card { width: calc(100% - 16px); }
+  app-maps ion-card ion-button { --padding-start: 8px; --padding-end: 8px; margin: 2px; }
+}

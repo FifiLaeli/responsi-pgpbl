@@ -1,0 +1,13 @@
+<ion-content [fullscreen]="true">
+  <div class="hero">
+    <img src="assets/logo-kurir.svg" alt="Logo TitikAntar">
+    <div><h1>TitikAntar</h1><p>Kunjungan terarah, rute terpandu</p></div>
+  </div>
+  <div class="status"><span [class.on]="aktif">{{ aktif ? 'ONLINE' : 'ISTIRAHAT' }}</span> | {{ selesai }} / {{ total }} selesai hari ini</div>
+  <div class="grid">
+    <button class="tile" *ngFor="let m of menu" (click)="m.aksi()">
+      <span class="ikon"><ion-icon [name]="m.ikon"></ion-icon></span>{{ m.nama }}
+    </button>
+  </div>
+  <p class="sinkron">{{ svc.sinkron }}</p>
+</ion-content>
