@@ -14,17 +14,20 @@ Aplikasi mobile-first berbasis WebGIS untuk mendukung operasional kurir, pengant
 - **Peta Dasar & Rute**: Tile peta OpenStreetMap / citra satelit (via Leaflet) serta perhitungan jarak/estimasi waktu tempuh rute harian
 
 ## Tangkapan Layar Komponen Penting Produk
+
+- **Beranda**: Ringkasan status shift & progres harian serta grid pintasan ke seluruh fitur utama.
+  <img width="417" height="907" alt="Cuplikan layar 2026-12-20 224214" src="https://github.com/user-attachments/assets/bcade946-6749-4a42-be88-775826f205ee" />
+
 - **Profil Petugas**: Menampilkan identitas petugas, kendaraan, jadwal servis, ringkasan progres shift, serta tombol tutup/reset shift.
-  `![Profil Petugas](docs/screenshots/profil-petugas.png)`
+<img width="412" height="906" alt="Cuplikan layar 2026-12-20 224223" src="https://github.com/user-attachments/assets/ae6d86b6-83a9-4a66-83d9-f9535ba4c65a" />
+
 - **Daftar Kunjungan**: Pencarian klien/alamat, filter status (`Semua`, `Menunggu`, `Selesai`, `Kendala`), pengurutan rute otomatis, aksi cepat (`Selesai`, `Kendala`, telepon, WhatsApp), dan ekspor CSV.
-  `![Daftar Kunjungan](docs/screenshots/daftar-kunjungan.png)`
+<img width="407" height="907" alt="Cuplikan layar 2026-12-20 224304" src="https://github.com/user-attachments/assets/750e12a0-fa1a-4531-b4e2-a32cb0d4d87a" />
+
 - **Kunjungan Baru**: Form input data kunjungan, pemilih koordinat (`Pilih di peta` / `Lokasi saat ini`), prioritas, kategori, dan tag cepat.
-  `![Kunjungan Baru](docs/screenshots/kunjungan-baru.png)`
+<img width="417" height="900" alt="Cuplikan layar 2026-12-20 224426" src="https://github.com/user-attachments/assets/0cd000ce-8eb1-4040-94b1-82d300f15d5b" />
+
 - **Peta Rute**: Peta interaktif dengan nomor urut titik, jalur rute, filter status/tanggal, serta *bottom card* detail dan aksi kunjungan.
-  `![Peta Rute](docs/screenshots/peta-rute.png)`
-<img width="1906" height="1137" alt="Cuplikan layar 2026-12-20 225721" src="https://github.com/user-attachments/assets/43a40065-c6c5-48ff-b647-774550f3c3f2" />
-<img width="411" height="908" alt="Cuplikan layar 2026-12-20 225655" src="https://github.com/user-attachments/assets/b1595be0-eabd-4f53-90f8-33824770d45d" />
-<img width="426" height="905" alt="Cuplikan layar 2026-12-20 190427" src="https://github.com/user-attachments/assets/37b3c64a-2493-4250-ab44-176a181ec773" />
-<img width="403" height="912" alt="Cuplikan layar 2026-12-20 190412" src="https://github.com/user-attachments/assets/60a0cef2-90a9-4097-a34e-88152bcb7eff" />
-<img width="418" height="903" alt="Cuplikan layar 2026-12-20 190358" src="https://github.com/user-attachments/assets/c0a258b0-36e2-44b8-aef4-be4596e75093" />
-<img width="422" height="903" alt="Cuplikan layar 2026-12-20 190125" src="https://github.com/user-attachments/assets/b794790a-e5b2-4a97-8f66-2db8eab08d48" />
+<img width="416" height="907" alt="Cuplikan layar 2026-12-20 224437" src="https://github.com/user-attachments/assets/4c4e7fb7-b61a-4a3d-aaf3-af2c1502b18a" />
+
+  
