@@ -1,0 +1,77 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B21827" />
+      <stop offset="100%" stop-color="#830C16" />
+    </linearGradient>
+
+
+    <linearGradient id="pinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F2F2F2" />
+    </linearGradient>
+
+
+    <linearGradient id="boxTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D5A" />
+      <stop offset="100%" stop-color="#D92837" />
+    </linearGradient>
+    <linearGradient id="boxLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B21827" />
+      <stop offset="100%" stop-color="#800E17" />
+    </linearGradient>
+    <linearGradient id="boxRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D92837" />
+      <stop offset="100%" stop-color="#A1131F" />
+    </linearGradient>
+
+
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#52050B" flood-opacity="0.45" />
+    </filter>
+    <filter id="boxShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" />
+
+
+  <path d="M70 320 C100 410, 210 440, 270 410 C340 375, 450 250, 410 180 C390 145, 340 140, 310 160" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 22" opacity="0.3" />
+
+  <path d="M110 330 C130 395, 215 415, 260 395 C330 365, 415 255, 390 195" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18" opacity="0.2" />
+
+
+  <g filter="url(#dropShadow)">
+    <path d="M256 64 C158 64 78 144 78 242 C78 338 186 422 240 460 C249 466 263 466 272 460 C326 422 434 338 434 242 C434 144 354 64 256 64 Z" fill="url(#pinGrad)" />
+
+    <path d="M256 94 C174 94 108 160 108 242 C108 322 196 395 242 431 C249 436 263 436 270 431 C316 395 404 322 404 242 C404 160 338 94 256 94 Z" fill="#830C16" opacity="0.08" />
+  </g>
+
+
+  <g filter="url(#boxShadow)">
+
+    <polygon points="256,155 352,195 256,238 160,195" fill="url(#boxTop)" />
+
+
+    <polygon points="160,195 256,238 256,338 160,295" fill="url(#boxLeft)" />
+
+
+    <polygon points="352,195 256,238 256,338 352,295" fill="url(#boxRight)" />
+
+
+    <polygon points="236,163 276,146 276,230 236,247" fill="#FFFFFF" opacity="0.95" />
+    <polygon points="184,206 208,216 328,166 304,156" fill="#FFFFFF" opacity="0.95" />
+
+
+    <polygon points="244,233 268,243 268,333 244,333" fill="#E6E6E6" />
+
+
+    <polyline points="160,195 256,238 352,195" fill="none" stroke="#FFA3AA" stroke-width="2" opacity="0.6" />
+  </g>
+
+
+  <circle cx="256" cy="115" r="8" fill="#B21827" opacity="0.8" />
+</svg>

@@ -1,0 +1,1 @@
+import {M as Mf,L as Lf,u as ug}from'./chunk-0Sl-2gS2.js';import {N}from'./main-FGQQ6WHO.js';var d=(()=>{let r=class r{login(o,t){return Mf(ug,o,t)}register(o,t){return Lf(ug,o,t)}};r.\u0275fac=function(t){return new(t||r)},r.\u0275prov=N({token:r,factory:r.\u0275fac,providedIn:"root"});let i=r;return i})();export{d};
